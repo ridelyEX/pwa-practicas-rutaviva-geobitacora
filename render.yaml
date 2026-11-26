@@ -1,0 +1,43 @@
+databases:
+  - name: geobitacora-db
+    databaseName: geobitacora
+    user: geobitacora
+    plan: free
+
+services:
+  - type: web
+    name: geobitacora-pwa
+    runtime: docker
+    dockerfilePath: ./practica-2/Dockerfile
+    dockerContext: ./practica-2
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: geobitacora-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: geobitacora-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: geobitacora-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: geobitacora-db
+          property: user
+      - key: DB_PASS
+        fromDatabase:
+          name: geobitacora-db
+          property: password
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        value: mailto:contacto@geobitacora.app
