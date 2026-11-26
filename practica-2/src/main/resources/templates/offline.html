@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <title>Sin conexión — GeoBitácora</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="offline-body">
+  <main class="offline-box">
+    <span class="eyebrow">MODO SIN CONEXIÓN</span>
+    <h1>Sin señal en zona de campo</h1>
+    <p>
+      No se pudo contactar al servidor Spring Boot para esta vista, pero puedes regresar a la pantalla principal
+      para seguir capturando fotos, coordenadas GPS y notas: todo se guardará en <strong>IndexedDB</strong> y se sincronizará al volver a tener conexión.
+    </p>
+    <div class="btn-row">
+      <a href="/" class="btn btn-primary">Volver a GeoBitácora (Offline)</a>
+      <button type="button" class="btn btn-secondary" onclick="window.location.reload()">Reintentar</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "barrancas-del-cobre",
+    "title": "Tren Chepe Express: cruzando las Barrancas del Cobre",
+    "country": "México",
+    "region": "Chihuahua",
+    "category": "Aventura",
+    "author": "Camila Ortega",
+    "date": "2026-10-14",
+    "readTime": "5 min",
+    "coordinates": "27.5167° N, 107.7667° W",
+    "featured": true,
+    "image": "./assets/images/barrancas.svg",
+    "tags": ["chihuahua", "tren", "cañones", "sierra tarahumara"],
+    "excerpt": "Un recorrido panorámico entre puentes colgantes, miradores de vértigo y comunidades rarámuri en el corazón de la Sierra Tarahumara.",
+    "content": [
+      "El viaje a bordo del Chepe Express atraviesa más de 350 kilómetros de paisajes cambiantes, desde los valles de Sinaloa hasta los bosques templados de Creel en Chihuahua. Cada túnel abre la cortina hacia barrancas más profundas que el Gran Cañón.",
+      "La parada obligada es Divisadero, donde convergen tres cañones imponentes: Urique, Tararecua y del Cobre. Al amanecer, la neblina se disipa lentamente dejando ver las capas geológicas rojizas y el sonido lejano del río.",
+      "Para los viajeros que buscan explorar a pie, los senderos guiados por habitantes locales permiten conocer la cosmovisión rarámuri, probar pinole artesanal y descubrir miradores fuera de las rutas saturadas."
+    ],
+    "tips": [
+      "Reserva asientos del lado derecho si viajas en sentido Los Mochis → Creel.",
+      "Lleva ropa térmica en capas: la diferencia de temperatura entre el fondo de la barranca y la cima supera los 18 °C.",
+      "Descarga tus mapas y guías antes de subir a la sierra, ya que la cobertura móvil es intermitente."
+    ]
+  },
+  {
+    "id": "oaxaca-gastronomica",
+    "title": "Oaxaca a paso lento: mercados, mezcal y arquitectura viva",
+    "country": "México",
+    "region": "Oaxaca",
+    "category": "Gastronomía",
+    "author": "Diego Morales",
+    "date": "2026-10-08",
+    "readTime": "6 min",
+    "coordinates": "17.0732° N, 96.7266° W",
+    "featured": false,
+    "image": "./assets/images/oaxaca.svg",
+    "tags": ["oaxaca", "mercados", "mole", "cultura"],
+    "excerpt": "Una ruta sensorial por los mercados 20 de Noviembre y Benito Juárez, talleres textiles en Teotitlán del Valle y cocinas tradicionales.",
+    "content": [
+      "En Oaxaca el viaje comienza por el olfato: el aroma del chocolate recién molido, el humo del pasillo de las carnes asadas y la complejidad especiada de los siete moles definen el ritmo cotidiano del centro histórico.",
+      "Más allá de la capital, los Valles Centrales esconden palenques familiares donde el mezcal se destila en alambiques de barro y talleres donde la lana se tiñe con grana cochinilla, añil y pericón.",
+      "Dedicar al menos cuatro días permite combinar visitas arqueológicas como Monte Albán con caminatas serenas al atardecer frente al Templo de Santo Domingo."
+    ],
+    "tips": [
+      "Visita el Mercado 20 de Noviembre temprano para desayunar chocolate de agua y pan de yema.",
+      "Lleva efectivo en billetes pequeños para comunidades artesanales y transporte local.",
+      "Agenda una visita guiada al Jardín Etnobotánico para comprender la flora del estado."
+    ]
+  },
+  {
+    "id": "kioto-tradicional",
+    "title": "Kioto al amanecer: templos de madera y bosques de bambú",
+    "country": "Japón",
+    "region": "Kansai",
+    "category": "Cultura",
+    "author": "Valeria Tanaka",
+    "date": "2026-09-29",
+    "readTime": "7 min",
+    "coordinates": "35.0116° N, 135.7681° E",
+    "featured": false,
+    "image": "./assets/images/kioto.svg",
+    "tags": ["japón", "templos", "arquitectura", "arashiyama"],
+    "excerpt": "Cómo disfrutar la antigua capital imperial evitando multitudes: del sendero de los filósofos a las casas de té en Uji.",
+    "content": [
+      "Kioto conserva más de mil seiscientos templos budistas y cuatrocientos santuarios sintoístas. El secreto para sentir su atmósfera serena consiste en madrugar y caminar sus barrios históricos antes de las ocho de la mañana.",
+      "Recorrer los miles de torii bermellón de Fushimi Inari durante el alba ofrece una experiencia casi silenciosa, interrumpida únicamente por el canto de las aves y el paso de vecinos locales.",
+      "Al caer la tarde, cruzar el río Kamo hacia Pontocho o tomar un tren local hasta Uji permite degustar matcha ceremonial frente a paisajes que parecen detenidos en el tiempo."
+    ],
+    "tips": [
+      "Usa tarjeta IC (Suica/ICOCA) para agilizar traslados en autobuses y trenes locales.",
+      "Respeta las zonas donde está prohibido tomar fotografías en el distrito de Gion.",
+      "Camina el Sendero del Filósofo de norte a sur para terminar cerca de Nanzen-ji."
+    ]
+  },
+  {
+    "id": "patagonia-austral",
+    "title": "Glaciares y viento en la Patagonia Austral",
+    "country": "Argentina y Chile",
+    "region": "Patagonia",
+    "category": "Naturaleza",
+    "author": "Mateo Paredes",
+    "date": "2026-09-20",
+    "readTime": "6 min",
+    "coordinates": "50.9423° S, 73.4068° W",
+    "featured": false,
+    "image": "./assets/images/patagonia.svg",
+    "tags": ["glaciares", "senderismo", "torres del paine", "fitz roy"],
+    "excerpt": "Rutas de senderismo entre lagos turquesa, macizos de granito y los campos de hielo más impresionantes del hemisferio sur.",
+    "content": [
+      "Viajar por la Patagonia significa aceptar que el clima escribe el itinerario. En una misma jornada es posible disfrutar cielos despejados, ráfagas de viento de 70 km/h y ligeras nevadas sobre los picos del Fitz Roy.",
+      "El Chaltén y Torres del Paine ofrecen senderos perfectamente señalizados que recompensan el esfuerzo con lagunas glaciares de un azul irreal y bosques de lengas teñidos de rojo en otoño.",
+      "La planificación logística es clave: los refugios y campamentos se reservan con meses de anticipación y llevar equipamiento impermeable de calidad marca la diferencia."
+    ],
+    "tips": [
+      "Contempla siempre dos días de margen por si el viento cierra algún sendero.",
+      "Lleva bastones de trekking y cortavientos con membrana impermeable.",
+      "No dejes rastro: todo residuo generado en los parques debe regresar contigo."
+    ]
+  },
+  {
+    "id": "islandia-ring-road",
+    "title": "La Ring Road de Islandia: fuego, cascadas y auroras",
+    "country": "Islandia",
+    "region": "Costa Sur y Este",
+    "category": "Aventura",
+    "author": "Sofía Lindqvist",
+    "date": "2026-09-11",
+    "readTime": "5 min",
+    "coordinates": "63.5321° N, 19.5113° W",
+    "featured": false,
+    "image": "./assets/images/islandia.svg",
+    "tags": ["islandia", "roadtrip", "cascadas", "auroras"],
+    "excerpt": "Guía esencial para recorrer la carretera circular N°1 entre playas de arena negra, lagunas geotermales y campos de lava.",
+    "content": [
+      "La carretera N°1 rodea toda Islandia a lo largo de 1,322 kilómetros, conectando cascadas icónicas como Skógafoss y Seljalandsfoss con lagunas de icebergs flotantes en Jökulsárlón.",
+      "Cada parada revela la juventud geológica de la isla: columnas de basalto en Reynisfjara, fumarolas humeantes en Námafjall y aguas termales naturales donde descansar tras un día de carretera.",
+      "Entre septiembre y marzo, alejarse unos kilómetros de las luces urbanas permite observar auroras boreales danzando sobre fiordos silenciosos."
+    ],
+    "tips": [
+      "Consulta diariamente road.is y vedur.is antes de iniciar cada tramo de manejo.",
+      "Sujeta siempre las puertas del automóvil con ambas manos al abrirlas con viento fuerte.",
+      "Carga combustible cada vez que el tanque llegue a la mitad en zonas remotas."
+    ]
+  },
+  {
+    "id": "cusco-valle-sagrado",
+    "title": "Cusco y el Valle Sagrado: ingeniería ancestral en los Andes",
+    "country": "Perú",
+    "region": "Cusco",
+    "category": "Cultura",
+    "author": "Andrés Quispe",
+    "date": "2026-08-30",
+    "readTime": "6 min",
+    "coordinates": "13.5319° S, 71.9675° W",
+    "featured": false,
+    "image": "./assets/images/cusco.svg",
+    "tags": ["perú", "andes", "arqueología", "valle sagrado"],
+    "excerpt": "De las terrazas circulares de Moray y las salineras de Maras hasta las calles empedradas de Ollantaytambo.",
+    "content": [
+      "A más de 3,300 metros sobre el nivel del mar, Cusco sorprende por la precisión antisísmica de sus muros incas integrados con la arquitectura colonial.",
+      "Descender hacia el Valle Sagrado durante los primeros días facilita la aclimatación a la altura mientras se exploran laboratorios agrícolas como Moray y más de tres mil pozas de sal artesanal en Maras.",
+      "Ollantaytambo conserva el trazado urbano original del siglo XV, con canales de agua cristalina corriendo junto a puertas trapezoidales de piedra tallada."
+    ],
+    "tips": [
+      "Aclimatarte en Urubamba u Ollantaytambo (menor altitud) antes de subir a rutas exigentes.",
+      "Bebe abundante agua e infusión de muña durante los primeros dos días.",
+      "Compra el Boleto Turístico del Cusco para acceder a múltiples sitios arqueológicos."
+    ]
+  },
+  {
+    "id": "lisboa-en-tranvia",
+    "title": "Lisboa entre miradores, azulejos y notas de fado",
+    "country": "Portugal",
+    "region": "Lisboa",
+    "category": "Gastronomía",
+    "author": "Inés Almeida",
+    "date": "2026-08-18",
+    "readTime": "4 min",
+    "coordinates": "38.7223° N, 9.1393° W",
+    "featured": false,
+    "image": "./assets/images/lisboa.svg",
+    "tags": ["portugal", "europa", "miradores", "tranvía"],
+    "excerpt": "Un fin de semana recorriendo las colinas de Alfama, probando pastéis de nata recién horneados y contemplando el río Tajo.",
+    "content": [
+      "Lisboa se descubre mejor caminando sin prisa entre escalinatas empedradas, fachadas cubiertas de azulejos centenarios y el característico timbre metálico del tranvía 28.",
+      "Los miradouros —como Santa Luzia y Senhora do Monte— regalan atardeceres dorados sobre tejados de terracota y el Puente 25 de Abril.",
+      "En Belém, la historia marítima convive con pastelerías centenarias donde los pastéis de nata se sirven tibios con canela y azúcar glass."
+    ],
+    "tips": [
+      "Utiliza calzado con suela antideslizante: la calzada portuguesa resbala con lluvia.",
+      "Sube al tranvía 28 antes de las 8:30 a. m. para evitar filas largas.",
+      "Cruza en ferry hacia Cacilhas para cenar pescado fresco con vista panorámica de Lisboa."
+    ]
+  },
+  {
+    "id": "cenotes-yucatan",
+    "title": "Ruta de cenotes y pueblos amarillos en Yucatán",
+    "country": "México",
+    "region": "Yucatán",
+    "category": "Naturaleza",
+    "author": "Camila Ortega",
+    "date": "2026-08-05",
+    "readTime": "5 min",
+    "coordinates": "20.6896° N, 88.2022° W",
+    "featured": false,
+    "image": "./assets/images/yucatan.svg",
+    "tags": ["yucatán", "cenotes", "izamal", "ecoturismo"],
+    "excerpt": "Aguas subterráneas cristalinas en Homún, arquitectura colonial en Izamal y conservación responsable del acuífero maya.",
+    "content": [
+      "Bajo la superficie caliza de la península de Yucatán se extiende una de las redes de ríos subterráneos más extensas del planeta. Sus entradas naturales, los cenotes, ofrecen aguas transparentes rodeadas de estalactitas y raíces colgantes.",
+      "Localidades como Homún y Valladolid permiten conocer cenotes abiertos, semiabiertos y de caverna gestionados por cooperativas comunitarias enfocadas en el turismo sustentable.",
+      "A menos de una hora, Izamal cautiva con sus calles pintadas de amarillo ocre, conventos franciscanos y pirámides mayas integradas a la traza urbana."
+    ],
+    "tips": [
+      "No utilices bloqueador solar ni repelente antes de ingresar a un cenote para proteger el ecosistema.",
+      "Lleva visor de snorkel y lámpara frontal si visitas cenotes de caverna.",
+      "Apoya a guías locales certificados en Homún y Cuzamá."
+    ]
+  }
+]

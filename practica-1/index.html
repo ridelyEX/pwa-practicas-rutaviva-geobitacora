@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RutaViva: blog informativo de viajes con guías, crónicas y rutas culturales. Funciona sin conexión gracias a su arquitectura PWA." />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RutaViva" />
+  <title>RutaViva — Blog Informativo de Viajes</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- App Shell: Header fijo -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="Inicio RutaViva">
+        <span class="brand-logo" aria-hidden="true">🧭</span>
+        <span>
+          <strong>RutaViva</strong>
+          <small>Blog de Viajes PWA</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-link active" data-view="explore">Explorar</button>
+        <button type="button" class="nav-link" data-view="favorites">
+          Favoritos <span id="favCountBadge" class="badge">0</span>
+        </button>
+        <button type="button" class="nav-link" data-view="pwa-status">Diagnóstico PWA</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="installBtn" class="btn btn-primary btn-sm hidden" aria-label="Instalar aplicación">
+          + Instalar App
+        </button>
+        <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-icon" aria-label="Cambiar tema de color" title="Cambiar tema">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Indicador de estado de red -->
+  <div id="networkBanner" class="network-banner online" role="status" aria-live="polite">
+    <div class="container network-banner-inner">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="networkMessage">Conectado a internet — Contenido actualizado y listo para lectura offline.</span>
+      <a href="./offline.html" class="banner-link">Ver vista offline</a>
+    </div>
+  </div>
+
+  <!-- Contenido principal renderizado por CSR -->
+  <main class="main-content">
+    <!-- Hero editorial -->
+    <section class="hero" id="heroSection">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">PRÁCTICA 1 · PWA BÁSICA CON APP SHELL Y CSR</span>
+          <h1>Crónicas, rutas y guías para explorar el mundo, incluso sin señal.</h1>
+          <p>
+            Descubre destinos culturales, naturaleza y gastronomía en un blog progresivo diseñado
+            con arquitectura App Shell, caché inteligente mediante Service Worker y lectura fluida sin conexión.
+          </p>
+          <div class="hero-metrics" aria-label="Resumen del catálogo">
+            <div class="metric-card">
+              <strong id="metricTotalPosts">--</strong>
+              <span>Destinos publicados</span>
+            </div>
+            <div class="metric-card">
+              <strong id="metricSwState">Verificando...</strong>
+              <span>Service Worker</span>
+            </div>
+            <div class="metric-card">
+              <strong id="metricCacheCount">--</strong>
+              <span>Recursos en caché</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-featured" id="featuredSpotlight" aria-live="polite">
+          <!-- Renderizado vía CSR -->
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de exploración de artículos -->
+    <section class="container section" id="exploreSection">
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" class="sr-only">Buscar destinos o artículos</label>
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar destino, país, etiqueta o consejo..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="category-chips" id="categoryChips" role="tablist" aria-label="Filtrar por categoría">
+          <!-- Renderizado vía CSR -->
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 id="listTitle">Últimas crónicas de viaje</h2>
+        <span id="resultsCount" class="muted-text">Cargando artículos...</span>
+      </div>
+
+      <div id="postsGrid" class="posts-grid" aria-live="polite">
+        <!-- Skeletons iniciales del App Shell -->
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">🗺️</div>
+        <h3 id="emptyTitle">No encontramos artículos con ese filtro</h3>
+        <p id="emptyDesc">Intenta con otra búsqueda o cambia la categoría seleccionada.</p>
+        <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Mostrar todos los destinos</button>
+      </div>
+    </section>
+
+    <!-- Panel de diagnóstico para Coevaluación Cruzada -->
+    <section class="container section hidden" id="pwaStatusSection">
+      <div class="section-header">
+        <h2>Diagnóstico PWA y Lista de Cotejo</h2>
+        <button type="button" id="refreshDiagnosticsBtn" class="btn btn-secondary btn-sm">Actualizar verificación</button>
+      </div>
+      <p class="section-subtitle">
+        Panel de apoyo para auditar en vivo el registro del Service Worker, el Manifiesto Web, la caché del App Shell y el funcionamiento sin conexión.
+      </p>
+
+      <div class="diagnostics-grid" id="diagnosticsGrid">
+        <!-- Renderizado vía CSR -->
+      </div>
+
+      <div class="cache-inspector card">
+        <div class="card-header-row">
+          <h3>Recursos almacenados en Cache Storage</h3>
+          <button type="button" id="clearRuntimeCacheBtn" class="btn btn-ghost btn-sm">Limpiar caché dinámica</button>
+        </div>
+        <ul id="cachedUrlsList" class="cached-urls-list">
+          <li>Consultando Cache Storage...</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal / Lector de artículo completo (CSR) -->
+  <div id="articleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <article class="modal-dialog">
+      <div class="modal-topbar">
+        <span id="modalCategory" class="tag">Categoría</span>
+        <div class="modal-topbar-actions">
+          <button type="button" id="modalFavBtn" class="btn btn-ghost btn-sm">☆ Guardar</button>
+          <button type="button" id="closeModalBtn" class="btn btn-ghost btn-icon" aria-label="Cerrar artículo">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Contenido dinámico CSR -->
+      </div>
+    </article>
+  </div>
+
+  <!-- Toast de notificaciones internas -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- App Shell: Footer -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RutaViva — Blog Informativo de Viajes</strong>
+        <p>Práctica 1: Aplicación Web Progresiva Básica (App Shell, CSR, Manifest, Service Worker y Modo Offline).</p>
+      </div>
+      <div class="footer-links">
+        <a href="./manifest.json" target="_blank" rel="noopener">manifest.json</a>
+        <a href="./sw.js" target="_blank" rel="noopener">sw.js</a>
+        <a href="./offline.html">Vista Offline</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

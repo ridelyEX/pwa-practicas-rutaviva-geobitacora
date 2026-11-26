@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GeoBitácora: PWA avanzada de bitácora de campo con captura fotográfica, geolocalización GPS, almacenamiento offline en IndexedDB, sincronización automática y notificaciones push." />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GeoBitácora" />
+  <title>GeoBitácora — Bitácora de Campo Offline PWA</title>
+
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="GeoBitácora Inicio">
+        <span class="brand-badge" aria-hidden="true">📍</span>
+        <span>
+          <strong>GeoBitácora</strong>
+          <small>Spring Boot SSR + PWA Offline</small>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" id="pushToggleBtn" class="btn btn-secondary btn-sm">🔔 Activar Push</button>
+        <button type="button" id="testPushBtn" class="btn btn-ghost btn-sm hidden">Probar alerta</button>
+        <button type="button" id="installPwaBtn" class="btn btn-primary btn-sm hidden">+ Instalar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Estado de conexión y cola de sincronización -->
+  <div id="syncBanner" class="sync-banner online" role="status" aria-live="polite">
+    <div class="container sync-banner-inner">
+      <div class="sync-left">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="connectionStatusText">Conectado al servidor Spring Boot (SSR + REST API)</span>
+      </div>
+      <div class="sync-right">
+        <span id="pendingQueueBadge" class="queue-pill">0 pendientes en IndexedDB</span>
+        <button type="button" id="manualSyncBtn" class="btn btn-sm btn-sync hidden">↻ Sincronizar ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-layout">
+    <!-- Panel de métricas SSR (actualizadas también por CSR) -->
+    <section class="stats-bar" aria-label="Indicadores de la bitácora">
+      <div class="stat-card">
+        <span class="stat-label">Registros en BD</span>
+        <strong id="statTotal" th:text="${stats.totalEntries}">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Con evidencia fotográfica</span>
+        <strong id="statPhotos" th:text="${stats.entriesWithPhoto}">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Georreferenciados (GPS)</span>
+        <strong id="statGps" th:text="${stats.entriesWithGps}">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Suscriptores Push</span>
+        <strong id="statSubscribers" th:text="${stats.pushSubscribers}">0</strong>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Columna izquierda: Formulario de captura de campo -->
+      <section class="panel form-panel" id="nueva-entrada" aria-labelledby="formHeading">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">CAPTURA OFFLINE-FIRST + HARDWARE</span>
+            <h1 id="formHeading">Nuevo registro de campo</h1>
+          </div>
+          <button type="button" id="vibrateTestBtn" class="btn btn-ghost btn-sm" title="Probar vibración del dispositivo">
+            📳 Vibrar
+          </button>
+        </div>
+
+        <form id="entryForm" novalidate>
+          <div class="field-group">
+            <label for="title">Título del hallazgo u observación *</label>
+            <input type="text" id="title" name="title" maxlength="160" required placeholder="Ej. Avistamiento de fauna o muestra geológica" />
+          </div>
+
+          <div class="two-col">
+            <div class="field-group">
+              <label for="category">Categoría *</label>
+              <select id="category" name="category" required>
+                <option value="Flora">Flora</option>
+                <option value="Fauna">Fauna</option>
+                <option value="Geología">Geología</option>
+                <option value="Hidrología">Hidrología</option>
+                <option value="Incidencia">Incidencia</option>
+                <option value="Observación">Observación</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="authorName">Responsable *</label>
+              <input type="text" id="authorName" name="authorName" maxlength="100" required placeholder="Tu nombre o brigada" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="notes">Notas técnicas de campo *</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="2000" required placeholder="Describe condiciones climáticas, hallazgos, mediciones o acciones recomendadas..."></textarea>
+          </div>
+
+          <!-- Hardware 1: Geolocalización GPS -->
+          <div class="hardware-box">
+            <div class="hardware-header">
+              <strong>🛰️ Geolocalización (GPS del dispositivo)</strong>
+              <button type="button" id="captureGpsBtn" class="btn btn-secondary btn-sm">Obtener ubicación</button>
+            </div>
+            <p id="gpsStatus" class="muted-small">Aún sin coordenadas capturadas.</p>
+            <div class="two-col compact">
+              <div class="field-group">
+                <label for="latitude">Latitud</label>
+                <input type="number" step="any" id="latitude" name="latitude" placeholder="28.6353" />
+              </div>
+              <div class="field-group">
+                <label for="longitude">Longitud</label>
+                <input type="number" step="any" id="longitude" name="longitude" placeholder="-106.0889" />
+              </div>
+            </div>
+            <input type="hidden" id="accuracyMeters" name="accuracyMeters" />
+            <div class="field-group">
+              <label for="locationLabel">Referencia o paraje (opcional)</label>
+              <input type="text" id="locationLabel" name="locationLabel" maxlength="180" placeholder="Ej. Sendero Norte km 3.2" />
+            </div>
+          </div>
+
+          <!-- Hardware 2: Cámara nativa / archivo -->
+          <div class="hardware-box">
+            <div class="hardware-header">
+              <strong>📷 Evidencia fotográfica (Cámara)</strong>
+              <div class="btn-row">
+                <button type="button" id="openCameraBtn" class="btn btn-secondary btn-sm">Abrir cámara</button>
+                <label for="photoFileInput" class="btn btn-ghost btn-sm file-btn">Subir / Capturar</label>
+                <input type="file" id="photoFileInput" accept="image/*" capture="environment" class="sr-only" />
+              </div>
+            </div>
+
+            <div id="cameraStreamBox" class="camera-stream hidden">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <div class="camera-actions">
+                <button type="button" id="takeSnapshotBtn" class="btn btn-primary btn-sm">📸 Tomar foto</button>
+                <button type="button" id="closeCameraBtn" class="btn btn-ghost btn-sm">Cerrar cámara</button>
+              </div>
+            </div>
+
+            <canvas id="photoCanvas" class="hidden"></canvas>
+
+            <div id="photoPreviewBox" class="photo-preview hidden">
+              <img id="photoPreviewImg" alt="Vista previa de fotografía de campo" />
+              <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm">Quitar foto</button>
+            </div>
+            <p id="cameraStatus" class="muted-small">Puedes capturar con cámara en vivo o seleccionar una imagen.</p>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" id="submitEntryBtn" class="btn btn-primary btn-block">
+              Guardar registro en bitácora
+            </button>
+            <small class="muted-small">
+              Si no tienes internet, se guardará en <strong>IndexedDB</strong> y se sincronizará automáticamente al recuperar señal.
+            </small>
+          </div>
+        </form>
+      </section>
+
+      <!-- Columna derecha: Feed de registros SSR + IndexedDB -->
+      <section class="panel feed-panel" aria-labelledby="feedHeading">
+        <div class="feed-topbar">
+          <div>
+            <h2 id="feedHeading">Bitácora de registros</h2>
+            <p class="muted-small">Renderizado inicial en servidor (Thymeleaf SSR) + caché local IndexedDB.</p>
+          </div>
+          <div class="filter-bar">
+            <label for="categoryFilter" class="sr-only">Filtrar por categoría</label>
+            <select id="categoryFilter">
+              <option th:each="cat : ${categories}"
+                      th:value="${cat}"
+                      th:text="${cat}"
+                      th:selected="${cat == activeCategory}">Todas</option>
+            </select>
+            <button type="button" id="refreshFeedBtn" class="btn btn-ghost btn-sm" title="Recargar registros">↻</button>
+          </div>
+        </div>
+
+        <!-- Lista renderizada inicialmente por Thymeleaf SSR y actualizada por JS/IndexedDB -->
+        <div id="entriesList" class="entries-list">
+          <article class="entry-card" th:each="entry : ${entries}" th:attr="data-entry-id=${entry.id},data-client-uuid=${entry.clientUuid}">
+            <div class="entry-card-top">
+              <span class="tag" th:text="${entry.category}">Flora</span>
+              <span class="sync-tag synced">✓ Sincronizado</span>
+            </div>
+
+            <h3 th:text="${entry.title}">Título de muestra</h3>
+            <p class="entry-notes" th:text="${entry.notes}">Notas...</p>
+
+            <div class="entry-photo-wrap" th:if="${entry.hasPhoto()}">
+              <img th:src="${entry.photoData}" th:alt="${'Evidencia: ' + entry.title}" loading="lazy" />
+            </div>
+
+            <div class="entry-meta">
+              <span>👤 <strong th:text="${entry.authorName}">Autor</strong></span>
+              <span th:if="${entry.hasCoordinates()}"
+                    th:text="${'📍 ' + #numbers.formatDecimal(entry.latitude, 1, 4) + ', ' + #numbers.formatDecimal(entry.longitude, 1, 4)}">
+                📍 0.0000, 0.0000
+              </span>
+              <span th:if="${entry.locationLabel != null and !entry.locationLabel.isBlank()}"
+                    th:text="${'🗺️ ' + entry.locationLabel}">Paraje</span>
+            </div>
+
+            <div class="entry-actions">
+              <a th:href="@{'/entry/' + ${entry.id}}" class="btn btn-secondary btn-sm">Ver detalle SSR →</a>
+              <button type="button" class="btn btn-ghost btn-sm btn-delete" th:attr="data-delete-id=${entry.id}">Eliminar</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="emptyFeedState" class="empty-box" th:classappend="${!entries.isEmpty()} ? ' hidden' : ''">
+          <p>No hay registros en esta categoría todavía. Crea el primero desde el formulario.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sección de estado técnico para Heteroevaluación -->
+    <section class="panel tech-panel" aria-labelledby="techHeading">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">AUDITORÍA DE CAPACIDADES PWA (PRÁCTICA 2)</span>
+          <h2 id="techHeading">Estado del sistema en tiempo real</h2>
+        </div>
+      </div>
+      <div class="capabilities-grid" id="capabilitiesGrid">
+        <div class="cap-item"><span>Service Worker</span><strong id="capSw">Verificando...</strong></div>
+        <div class="cap-item"><span>IndexedDB</span><strong id="capIdb">Verificando...</strong></div>
+        <div class="cap-item"><span>Background Sync</span><strong id="capSync">Verificando...</strong></div>
+        <div class="cap-item"><span>Web Push (VAPID)</span><strong id="capPush">Verificando...</strong></div>
+        <div class="cap-item"><span>Geolocalización GPS</span><strong id="capGps">Verificando...</strong></div>
+        <div class="cap-item"><span>Cámara / Vibración</span><strong id="capHardware">Verificando...</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GeoBitácora PWA</strong> — Práctica 2 (Spring Boot 3 + Thymeleaf SSR + H2/PostgreSQL + IndexedDB + Web Push).
+      </div>
+      <div class="footer-links">
+        <a href="/manifest.json" target="_blank" rel="noopener">manifest.json</a>
+        <a href="/sw.js" target="_blank" rel="noopener">sw.js</a>
+        <a href="/actuator/health" target="_blank" rel="noopener">health</a>
+        <a href="/offline">offline</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/db.js" defer></script>
+  <script src="/js/hardware.js" defer></script>
+  <script src="/js/push.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

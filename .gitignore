@@ -1,0 +1,23 @@
+# Java / Maven
+target/
+*.jar
+*.war
+*.log
+
+# H2 local database files
+practica-2/data/
+*.mv.db
+*.trace.db
+
+# Node / Web
+node_modules/
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/

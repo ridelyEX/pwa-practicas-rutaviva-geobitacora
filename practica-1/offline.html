@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>Sin conexión — RutaViva</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="offline-page">
+  <main class="offline-card">
+    <div class="offline-badge" aria-hidden="true">📡 Modo Sin Conexión</div>
+    <h1>Estás navegando sin internet</h1>
+    <p>
+      No pudimos cargar esta página desde la red, pero <strong>RutaViva</strong> conserva el App Shell
+      y las guías de viaje ya almacenadas en caché para que sigas leyendo tus rutas favoritas.
+    </p>
+    <div class="offline-tips">
+      <h2>¿Qué puedes hacer ahora?</h2>
+      <ul>
+        <li>Volver al inicio para consultar los destinos guardados en caché.</li>
+        <li>Revisar tus artículos marcados como favoritos.</li>
+        <li>Reintentar la conexión cuando vuelvas a tener señal.</li>
+      </ul>
+    </div>
+    <div class="offline-actions">
+      <a href="./index.html" class="btn btn-primary">Ir al blog en caché</a>
+      <button type="button" id="retryBtn" class="btn btn-secondary">Reintentar conexión</button>
+    </div>
+    <p id="retryStatus" class="muted-text" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const retryBtn = document.getElementById('retryBtn');
+    const retryStatus = document.getElementById('retryStatus');
+
+    retryBtn.addEventListener('click', () => {
+      if (navigator.onLine) {
+        retryStatus.textContent = '¡Conexión detectada! Redirigiendo al blog...';
+        window.location.href = './index.html';
+      } else {
+        retryStatus.textContent = 'Aún sin conexión. Puedes explorar el contenido ya guardado en caché.';
+      }
+    });
+
+    window.addEventListener('online', () => {
+      retryStatus.textContent = 'Conexión restablecida. Redirigiendo...';
+      setTimeout(() => {
+        window.location.href = './index.html';
+      }, 900);
+    });
+  </script>
+</body>
+</html>
