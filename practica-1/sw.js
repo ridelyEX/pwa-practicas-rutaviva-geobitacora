@@ -7,8 +7,8 @@
  * - Cache-First con fallback de red: assets estáticos (CSS, JS, SVG, PNG).
  */
 
-const SHELL_CACHE = 'rutaviva-shell-v1';
-const RUNTIME_CACHE = 'rutaviva-runtime-v1';
+const SHELL_CACHE = 'rutaviva-shell-v2';
+const RUNTIME_CACHE = 'rutaviva-runtime-v2';
 
 const APP_SHELL_ASSETS = [
   './',
