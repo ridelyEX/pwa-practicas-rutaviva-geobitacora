@@ -7,8 +7,8 @@
  * - Cache-First con fallback de red: assets estáticos (CSS, JS, SVG, PNG).
  */
 
-const SHELL_CACHE = 'rutaviva-shell-v2';
-const RUNTIME_CACHE = 'rutaviva-runtime-v2';
+const SHELL_CACHE = 'rutaviva-shell-v3';
+const RUNTIME_CACHE = 'rutaviva-runtime-v3';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -36,7 +36,13 @@ const APP_SHELL_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(APP_SHELL_ASSETS))
+      .then((cache) =>
+        Promise.all(
+          APP_SHELL_ASSETS.map((url) =>
+            cache.add(new Request(url, { cache: 'reload' }))
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
